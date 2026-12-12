@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- Pengaturan viewport agar tampilan responsif di HP maupun laptop -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebHasan</title>
+	 
+	 <link rel="icon" href="https://i.ibb.co.com/W4h6YbGb/Gemini-Generated-Image-rbc6qtrbc6qtrbc6.jpg">
+    
+    <!-- Menggunakan Tailwind CSS via CDN untuk memudahkan pengaturan gaya/desain -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Menggunakan Font 'Inter' dari Google Fonts agar tulisan terlihat rapi dan modern -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // Konfigurasi tambahan untuk Tailwind CSS (mengatur font default)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 font-sans">
+
+    <!-- ================= BAGIAN 1: NAVIGASI (NAVBAR) ================= -->
+    <!-- Sticky top-0 membuat menu tetap menempel di atas saat halaman di-scroll -->
+    <nav class="sticky top-0 z-50 bg-white/80 dark:bg-slate-800/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-700">
+        <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+            <!-- Logo / Nama Web (latihan) -->
+            <!-- Pastikan file 'img1.jpeg' berada di folder yang sama dengan file HTML ini -->
+            <a href="#" class="flex items-center gap-2.5 text-xl font-bold text-indigo-600 dark:text-indigo-400">
+                <img 
+                    src="https://i.ibb.co.com/W4h6YbGb/Gemini-Generated-Image-rbc6qtrbc6qtrbc6.jpg" 
+                    onerror="this.src='https://placehold.co/80x80/64748b/ffffff?text=Img'"
+
+                    class="w-9 h-9 rounded-lg object-cover shadow-sm"
+                >
+                <span>WebBelajar<span class="text-slate-800 dark:text-white">.id</span></span>
+            </a>
+
+            <!-- Menu Navigasi & Tombol Ganti Tema -->
+            <div class="flex items-center space-x-4 sm:space-x-6">
+                <a href="#tentang" class="text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Tentang</a>
+                <a href="#hobi" class="text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Hobi</a>
+                <a href="#kontak" class="text-sm font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition">Kontak</a>
+                
+                <!-- Tombol interaktif untuk mengubah mode Terang / Gelap -->
+                <button id="tombol-tema" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 transition" title="Ganti Tema">
+                    🌙
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= BAGIAN 2: HERO SECTION (PERKENALAN UTAMA) ================= -->
+    <header class="max-w-4xl mx-auto px-4 py-16 sm:py-24 text-center">
+        <!-- Foto Profil: Hanya gunakan 1 atribut src (hapus src ganda yang tadi) -->
+        <img 
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK8l3vRyP1wDJLOAmQeHzrmnRvVi2ZpxqDQMIXS3spVQ&s=10"
+            onerror="this.src='https://placehold.co/150x150/4f46e5/ffffff?text=Foto+Profil'"
+            alt="Foto Profil" 
+            class="w-32 h-32 mx-auto rounded-full shadow-lg border-4 border-white dark:border-slate-700 mb-6 object-cover"
+        >
+        
+        <!-- Judul Utama -->
+        <h1 class="text-3xl sm:text-5xl font-bold mb-4 tracking-tight">
+            Halo, Saya <span class="text-indigo-600 dark:text-indigo-400">[Hasan]</span> 👋
+        </h1>
+        
+        <!-- Sub-judul / Deskripsi Singkat -->
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed">
+            Selamat datang di website pertamaku! Halaman ini dibuat khusus sebagai tempat eksperimen untuk belajar HTML, CSS (Tailwind), dan JavaScript.
+        </p>
+
+        <!-- Tombol Aksi -->
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#hobi" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 shadow-md hover:shadow-lg transition">
+                Lihat Hobiku
+            </a>
+            <!-- Tombol ini akan memicu fungsi JavaScript di bawah -->
+            <button id="tombol-sapa" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-300 dark:border-slate-600 font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                Klik untuk Sapaan!
+            </button>
+        </div>
+
+        <!-- Kotak Pesan Tersembunyi (Muncul saat tombol sapaan diklik) -->
+        <div id="kotak-pesan" class="hidden mt-6 p-4 max-w-md mx-auto rounded-xl bg-indigo-50 dark:bg-indigo-900/40 border border-indigo-200 dark:border-indigo-700 text-indigo-800 dark:text-indigo-200 text-sm">
+            🎉 Yeay! Kamu berhasil menjalankan kode JavaScript! Coba ubah teks ini di dalam kode HTML-nya ya.
+        </div>
+    </header>
+
+    <!-- ================= BAGIAN 3: KARTU HOBI / MINAT (GRID LAYOUT) ================= -->
+    <section id="hobi" class="max-w-4xl mx-auto px-4 py-12">
+        <h2 class="text-2xl font-bold mb-2 text-center">Hal yang Saya Sukai</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-center mb-10 text-sm">Coba ubah ikon, judul, dan deskripsi di dalam kartu-kartu ini.</p>
+
+        <!-- Grid: 1 kolom di HP, 3 kolom di layar medium/laptop (md:grid-cols-3) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Kartu 1 -->
+            <a href="https://www.w3schools.com" target="_blank" rel="noopener noreferrer" class="block p-6 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:-translate-y-1 hover:border-indigo-500 transition duration-300 group">
+                <div class="text-3xl mb-4">💻</div>
+                <h3 class="text-lg font-bold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                    Ngoding Web ↗
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Belajar membangun tampilan website dari nol dan melihat bagaimana kode berubah menjadi visual yang menarik.
+                </p>
+            </a>
+
+            <!-- Kartu 2 -->
+            <a href="https://store.steampowered.com/"
+			   class="p-6 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:-translate-y-1 transition duration-300">
+                <div class="text-3xl mb-4">🎮</div>
+                <h3 class="text-lg font-bold mb-2">Main Game</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Mengisi waktu luang dengan bermain game petualangan dan strategi bersama teman-teman.
+                </p>
+            </a>
+
+            <!-- Kartu 3 -->
+            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="block p-6 rounded-2xl bg-white dark:bg-slate-800 shadow-sm border border-slate-200 dark:border-slate-700 hover:-translate-y-1 hover:border-indigo-500 transition duration-300 group">
+                <div class="text-3xl mb-4">🎧</div>
+                <h3 class="text-lg font-bold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                    Dengar Musik ↗
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    Mendengarkan musik lo-fi atau pop santai sambil fokus mengerjakan tugas atau belajar hal baru.
+                </p>
+            </a>
+
+        </div>
+    </section>
+
+    
+
+    <!-- ================= BAGIAN 4: FORMULIR INTERAKTIF SEDERHANA ================= -->
+    <section id="kontak" class="max-w-xl mx-auto px-4 py-16">
+        <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-slate-800 shadow-md border border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl font-bold mb-2 text-center">Kirim Catatan Singkat</h2>
+            <p class="text-slate-500 dark:text-slate-400 text-center mb-6 text-sm">Contoh cara mengambil input teks menggunakan JavaScript.</p>
+
+            <!-- Formulir -->
+            <form id="form-catatan" class="space-y-4">
+                <div>
+                    <label for="input-nama" class="block text-sm font-medium mb-1">Nama Pengirim</label>
+                    <input 
+                        type="text" 
+                        id="input-nama" 
+                        placeholder="Masukkan namamu..." 
+                        required
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                    >
+                </div>
+                <div>
+                    <label for="input-pesan" class="block text-sm font-medium mb-1">Pesan</label>
+                    <textarea 
+                        id="input-pesan" 
+                        rows="3" 
+                        placeholder="Tulis sesuatu di sini..." 
+                        required
+                        class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                    ></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">
+                    Tampilkan Pesan
+                </button>
+            </form>
+
+            <!-- Area untuk menampilkan hasil input form -->
+            <div id="hasil-form" class="hidden mt-6 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-700 text-sm">
+                <p class="font-bold text-emerald-800 dark:text-emerald-300 mb-1">Pesan Terkirim:</p>
+                <p id="teks-hasil" class="text-emerald-700 dark:text-emerald-200"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= BAGIAN 5: FOOTER (KAKI HALAMAN) ================= -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+        <p>Dibuat untuk belajar coding • <span id="tahun-sekarang"></span></p>
+    </footer>
+
+    <!-- ================= BAGIAN 6: JAVASCRIPT (LOGIKA INTERAKTIF) ================= -->
+    <script>
+        // 1. Mengisi tahun otomatis di bagian footer
+        document.getElementById('tahun-sekarang').textContent = new Date().getFullYear();
+
+        // 2. Logika untuk Tombol Sapaan
+        const tombolSapa = document.getElementById('tombol-sapa');
+        const kotakPesan = document.getElementById('kotak-pesan');
+
+        tombolSapa.addEventListener('click', function() {
+            kotakPesan.classList.toggle('hidden');
+        });
+
+        // 3. Logika untuk Form Catatan Singkat
+        const formCatatan = document.getElementById('form-catatan');
+        const hasilForm = document.getElementById('hasil-form');
+        const teksHasil = document.getElementById('teks-hasil');
+
+        formCatatan.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const nama = document.getElementById('input-nama').value;
+            const pesan = document.getElementById('input-pesan').value;
+
+            teksHasil.textContent = `"${pesan}" — dari ${nama}`;
+            hasilForm.classList.remove('hidden');
+
+            formCatatan.reset();
+        });
+
+        // 4. Logika untuk Ganti Tema Gelap / Terang (Dark Mode)
+        tailwind.config.darkMode = 'class';
+        
+        const tombolTema = document.getElementById('tombol-tema');
+        const htmlElement = document.documentElement;
+
+        tombolTema.addEventListener('click', function() {
+            htmlElement.classList.toggle('dark');
+            
+            if (htmlElement.classList.contains('dark')) {
+                tombolTema.textContent = '☀️';
+            } else {
+                tombolTema.textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
